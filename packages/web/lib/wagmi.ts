@@ -1,5 +1,5 @@
 import type { Chain } from 'viem'
-import { createConfig, http } from 'wagmi'
+import { type Config, createConfig, http } from 'wagmi'
 import { injected } from 'wagmi/connectors'
 import { SUPPORTED_CHAINS } from './config'
 
@@ -65,7 +65,7 @@ export function explorerFor(chainId: number): ChainExplorer | undefined {
  * and the chip appears a frame later. Same deferral applies to the EIP-6963 connectors wagmi
  * discovers from the browser, which are added on mount rather than at config creation.
  */
-export const wagmiConfig = createConfig({
+export const wagmiConfig: Config<typeof SUPPORTED_CHAINS> = createConfig({
   chains: SUPPORTED_CHAINS,
   connectors: [injected({ target: 'metaMask' })],
   transports: Object.fromEntries(SUPPORTED_CHAINS.map((chain) => [chain.id, http()])) as never,

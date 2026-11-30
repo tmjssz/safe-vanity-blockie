@@ -11,15 +11,15 @@ import { WORKER_BLOCK } from './worker-protocol'
  * Chains with canonical Safe deployments that this app offers, as viem defines them — the same
  * objects lib/wagmi hands to wagmi, so the picker, the wallet and the explorer links read one list.
  */
-export const SUPPORTED_CHAINS = [
-  mainnet,
-  sepolia,
-  polygon,
-  arbitrum,
-  optimism,
-  base,
-  gnosis,
-] as const
+export const SUPPORTED_CHAINS: readonly [
+  typeof mainnet,
+  typeof sepolia,
+  typeof polygon,
+  typeof arbitrum,
+  typeof optimism,
+  typeof base,
+  typeof gnosis,
+] = [mainnet, sepolia, polygon, arbitrum, optimism, base, gnosis]
 
 /**
  * Whether `chainId` is one of `SUPPORTED_CHAINS`. Takes `undefined` so a disconnected wallet's
