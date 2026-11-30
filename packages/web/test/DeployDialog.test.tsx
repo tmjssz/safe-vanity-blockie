@@ -11,9 +11,13 @@ const state = vi.hoisted(() => ({
   // The client wagmi hands over once a connector is ready. Undefined is a real, reachable state:
   // connected, but the provider has not answered yet.
   client: { transport: {} } as { transport: object } | undefined,
-  // lib/wagmi configures MetaMask alone, so this is a one-element list in production; the empty
-  // case below is what the connect button's disabled state exists for.
-  connectors: [{ uid: 'metamask', name: 'MetaMask' }] as { uid: string; name: string }[],
+  // lib/wagmi configures MetaMask alone; EIP-6963 discovery may append announced wallets. The
+  // empty case below is what the connect button's disabled state exists for.
+  connectors: [{ uid: 'metamask', name: 'MetaMask' }] as {
+    uid: string
+    id?: string
+    name: string
+  }[],
   connect: vi.fn(),
 }))
 
@@ -402,6 +406,18 @@ describe('DeployDialog', () => {
 
     await userEvent.click(connectButton)
     expect(state.connect).toHaveBeenCalledWith({ connector: state.connectors[0] })
+  })
+
+  // Same choice as the header: in Brave with its built-in wallet as default, only MetaMask's
+  // EIP-6963 connector reaches the extension, so it wins over the configured one listed first.
+  it("connects through MetaMask's EIP-6963 connector when the browser announces one", async () => {
+    state.account = { isConnected: false, address: undefined as never, chainId: 11155111 }
+    const announced = { uid: 'announced', id: 'io.metamask', name: 'MetaMask' }
+    state.connectors = [{ uid: 'metamask', id: 'metaMask', name: 'MetaMask' }, announced]
+    await renderDialog()
+
+    await userEvent.click(screen.getByRole('button', { name: /^connect a wallet$/i }))
+    expect(state.connect).toHaveBeenCalledWith({ connector: announced })
   })
 
   // Nothing to connect with means nothing to click: an enabled button that cannot do anything is
