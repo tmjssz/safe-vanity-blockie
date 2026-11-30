@@ -1,5 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10" shape-rendering="crispEdges">
   <title>Safe Vanity Blockie</title>
-  <rect width="10" height="10" rx="2" fill="#12FF80"/>
-  <path fill="#121312" d="M3 3h1v1H3zM6 3h1v1H6zM2 6h1v1H2zM7 6h1v1H7zM3 7h1v1H3zM6 7h1v1H6zM4 8h2v1H4z"/>
+  <style>
+    .tile { fill: #0a0a0a; }
+    .face { fill: #ffffff; }
+    @media (prefers-color-scheme: dark) {
+      .tile { fill: #fafafa; }
+      .face { fill: #0a0a0a; }
+    }
+  </style>
+  <rect class="tile" width="10" height="10" rx="2"/>
+  <path class="face" d="M3 3h1v1H3zM6 3h1v1H6zM2 6h1v1H2zM7 6h1v1H7zM3 7h1v1H3zM6 7h1v1H6zM4 8h2v1H4z"/>
 </svg>
