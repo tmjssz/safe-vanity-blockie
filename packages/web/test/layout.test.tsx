@@ -23,6 +23,11 @@ vi.mock('../components/ConnectButton', () => ({
   ConnectButton: () => <button type="button">connect</button>,
 }))
 
+function Run({ onStartOver }: { onStartOver: () => void }) {
+  useRegisterStartOver(0, onStartOver)
+  return <p>mining</p>
+}
+
 describe('RootLayout', () => {
   it('mounts a toast renderer, so a toast.* call actually reaches the screen', async () => {
     render(
@@ -52,14 +57,9 @@ describe('RootLayout', () => {
 
   it('turns the app title into the way back once a page registers a run', async () => {
     const onStartOver = vi.fn()
-    function Run() {
-      useRegisterStartOver(0, onStartOver)
-      return <p>mining</p>
-    }
-
     render(
       <RootLayout>
-        <Run />
+        <Run onStartOver={onStartOver} />
       </RootLayout>,
     )
     await userEvent.click(screen.getByRole('button', { name: 'Safe Vanity Blockie' }))
