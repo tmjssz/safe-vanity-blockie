@@ -8,6 +8,7 @@ import { toast } from 'sonner'
 import { useAccount, useConnect, useConnectorClient, useSwitchChain } from 'wagmi'
 import { type MineConfig, SUPPORTED_CHAINS } from '../lib/config'
 import { shareConfigPath } from '../lib/deep-link'
+import { metaMaskConnector } from '../lib/metamask-connector'
 import { useCopy } from '../lib/use-copy'
 import { Blockie } from './Blockie'
 import { ChainIcon } from './ChainIcon'
@@ -631,17 +632,16 @@ export function DeployDialog({
               Connecting is not in the brief's state machine but is reachable from a share link
               opened in a fresh browser, and it lands where the deploy button will be rather than
               in a line of prose further up: it is the next action here, so it belongs among the
-              actions. `connectors[0]` is safe to reach for — lib/wagmi always configures
-              injected(), and EIP-6963 discovery only ever appends to that list. It does mean a
-              browser announcing several wallets connects the first rather than offering a choice;
-              the header's ConnectButton is the one that lists them all. */}
+              actions. It connects the same MetaMask connector as the header's ConnectButton:
+              `metaMaskConnector` prefers MetaMask's EIP-6963 announcement over `window.ethereum`,
+              which in Brave can be Brave Wallet. */}
                 {!isConnected && (
                   <Button
                     type="button"
                     variant="outline"
                     disabled={isConnecting || connectors.length === 0}
                     onClick={() => {
-                      const connector = connectors[0]
+                      const connector = metaMaskConnector(connectors)
                       if (connector) connect({ connector })
                     }}
                   >

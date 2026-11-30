@@ -3,9 +3,9 @@ import { serialize } from 'wagmi'
 import { wagmiConfig } from '../lib/wagmi'
 
 // The app offers MetaMask and nothing else. Pinned here rather than left to the components,
-// because this is the single place that decides it: `injected({ target: 'metaMask' })` both
-// restricts the connector and switches off the EIP-6963 discovery that would otherwise add one
-// connector — and, in the header, one button — per wallet the browser announces.
+// because this is the single place that decides it: `injected({ target: 'metaMask' })` restricts
+// the configured connector. EIP-6963 discovery still appends one per wallet the browser announces
+// once the client mounts; lib/metamask-connector picks MetaMask's among them.
 describe('wagmiConfig', () => {
   it('offers exactly one connector, and it is MetaMask', () => {
     expect(wagmiConfig.connectors).toHaveLength(1)

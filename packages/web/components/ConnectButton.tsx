@@ -2,6 +2,7 @@
 
 import { LogOut } from 'lucide-react'
 import { useAccount, useConnect, useDisconnect } from 'wagmi'
+import { metaMaskConnector } from '../lib/metamask-connector'
 import { DecorativeBlockie } from './Blockie'
 import { Button } from './ui/button'
 import {
@@ -45,11 +46,10 @@ export function ConnectButton() {
     )
   }
 
-  // One button, not one per connector: lib/wagmi configures MetaMask alone, which also switches
-  // off the EIP-6963 discovery that used to add a connector — and so a button — for every wallet
-  // the browser announced. Still written defensively rather than as `connectors[0]!`, so that
-  // adding a connector back shows a button instead of silently connecting the first one.
-  const connector = connectors[0]
+  // One button, not one per connector: the app offers MetaMask alone, even though wagmi's EIP-6963
+  // discovery adds a connector for every wallet the browser announces. `metaMaskConnector` picks
+  // MetaMask's own announcement over `window.ethereum`, which in Brave can be Brave Wallet.
+  const connector = metaMaskConnector(connectors)
   if (!connector)
     return <p className="text-sm text-muted-foreground">No browser wallet detected.</p>
 

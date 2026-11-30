@@ -44,11 +44,12 @@ export function explorerFor(chainId: number): ChainExplorer | undefined {
 }
 
 /**
- * Wagmi config for MetaMask only. `target: 'metaMask'` pins the injected connector to that one
- * wallet rather than accepting whatever `window.ethereum` happens to be, and it also turns off
- * the EIP-6963 discovery that would otherwise add a connector — and so a button — per wallet the
- * browser announces. One wallet means one connect control everywhere, and no screen has to ask
- * the user to choose between providers before it can do anything.
+ * Wagmi config for MetaMask only. `target: 'metaMask'` pins the configured connector to that one
+ * wallet rather than accepting whatever `window.ethereum` happens to be. Wagmi's EIP-6963
+ * discovery stays on and appends a connector per wallet the browser announces; the app never
+ * offers those as choices, but lib/metamask-connector uses MetaMask's own announcement when there is
+ * one. One wallet means one connect control everywhere, and no screen has to ask the user to
+ * choose between providers before it can do anything.
  *
  * Deliberately not WalletConnect: it would require a Reown/WalletConnect Cloud project id, which
  * would become a required secret for anyone running this app.

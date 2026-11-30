@@ -101,9 +101,28 @@ describe('ConnectButton', () => {
     expect(connectMock).toHaveBeenCalledWith({ connector })
   })
 
+  // Brave with its built-in wallet as default: window.ethereum is Brave Wallet, so the configured
+  // connector (listed first) cannot reach MetaMask and clicking it did nothing. MetaMask's own
+  // EIP-6963 connector, appended by wagmi, can.
+  it("connects through MetaMask's EIP-6963 connector when the browser announces one", async () => {
+    const configured = { uid: 'injected-1', id: 'metaMask', name: 'MetaMask' }
+    const announced = { uid: 'injected-2', id: 'io.metamask', name: 'MetaMask' }
+    useAccountMock.mockReturnValue({ address: undefined, isConnected: false })
+    useConnectMock.mockReturnValue({
+      connect: connectMock,
+      connectors: [configured, announced],
+      isPending: false,
+    })
+
+    render(<ConnectButton />)
+    await userEvent.click(screen.getByRole('button', { name: 'Connect MetaMask' }))
+
+    expect(connectMock).toHaveBeenCalledWith({ connector: announced })
+  })
+
   // The header used to render one button per connector, so a browser announcing several wallets
-  // via EIP-6963 grew a row of them. lib/wagmi now pins the connector to MetaMask, but the
-  // component must not go back to multiplying either — this fails the moment it maps again.
+  // via EIP-6963 grew a row of them. The app offers MetaMask alone, so the component must not go
+  // back to multiplying — this fails the moment it maps again.
   it('renders one connect button even if several connectors are announced', () => {
     useAccountMock.mockReturnValue({ address: undefined, isConnected: false })
     useConnectMock.mockReturnValue({
