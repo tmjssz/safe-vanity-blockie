@@ -9,6 +9,7 @@ import {
   useRef,
   useState,
 } from 'react'
+import { AppLogo } from './AppLogo'
 import { useStartOverConfirm } from './StartOverDialog'
 
 const APP_NAME = 'Safe Vanity Blockie'
@@ -118,18 +119,23 @@ export function AppTitle() {
   return (
     <>
       <h1 className="text-lg font-semibold">
+        {/* Logo inside the button, so the mark and the name are one target rather than two. */}
         {entry ? (
           <button
             type="button"
             // Negative margin so the hit area grows without the title moving: the header is a
             // fixed 14 units tall and this sits on the same baseline it always did.
-            className="-mx-2 -my-1 rounded-md px-2 py-1 transition-colors outline-none hover:text-muted-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50"
+            className="-mx-2 -my-1 flex items-center gap-2 rounded-md px-2 py-1 transition-colors outline-none hover:text-muted-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50"
             onClick={() => request(entry.resultCount())}
           >
+            <AppLogo />
             {APP_NAME}
           </button>
         ) : (
-          APP_NAME
+          <span className="flex items-center gap-2">
+            <AppLogo />
+            {APP_NAME}
+          </span>
         )}
       </h1>
       {dialog}
