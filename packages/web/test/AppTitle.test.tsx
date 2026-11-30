@@ -38,6 +38,19 @@ function App({ children }: { children?: ReactNode }) {
   )
 }
 
+// A run that the user can end, for asserting the header after the run unmounts.
+function Session() {
+  const [running, setRunning] = useState(true)
+  return (
+    <App>
+      {running && <Run resultCount={0} onStartOver={vi.fn()} />}
+      <button type="button" onClick={() => setRunning(false)}>
+        end run
+      </button>
+    </App>
+  )
+}
+
 describe('AppTitle', () => {
   // Nothing registered at all, which is a server render and a bare unit test rather than any screen
   // of the app: the page registers an idle reset the moment it mounts (see its own suite), so a real
@@ -160,17 +173,6 @@ describe('AppTitle', () => {
 
   // The run unmounting IS the deregistration, so the idle header needs no bookkeeping of its own.
   it('goes back to a plain heading once the run is gone', async () => {
-    function Session() {
-      const [running, setRunning] = useState(true)
-      return (
-        <App>
-          {running && <Run resultCount={0} onStartOver={vi.fn()} />}
-          <button type="button" onClick={() => setRunning(false)}>
-            end run
-          </button>
-        </App>
-      )
-    }
     render(<Session />)
     expect(titleButton()).toBeDefined()
 
