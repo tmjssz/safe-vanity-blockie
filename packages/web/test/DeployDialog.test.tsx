@@ -13,7 +13,11 @@ const state = vi.hoisted(() => ({
   client: { transport: {} } as { transport: object } | undefined,
   // lib/wagmi configures MetaMask alone; EIP-6963 discovery may append announced wallets. The
   // empty case below is what the connect button's disabled state exists for.
-  connectors: [{ uid: 'metamask', name: 'MetaMask' }] as { uid: string; id?: string; name: string }[],
+  connectors: [{ uid: 'metamask', name: 'MetaMask' }] as {
+    uid: string
+    id?: string
+    name: string
+  }[],
   connect: vi.fn(),
 }))
 
