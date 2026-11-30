@@ -7,7 +7,7 @@ import { cn } from '../lib/utils'
  *
  * Drawn in the theme's own tokens, so it inverts with the theme the way the primary button does:
  * a dark tile with light pixels in light mode, the reverse in dark mode. Kept in sync with
- * app/icon.svg (the favicon), which follows the OS colour scheme instead.
+ * app/icon.svg (the favicon), which is always the dark tile.
  *
  * Decorative: it always sits beside the app name, which already says what it is.
  */
