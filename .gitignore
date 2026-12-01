@@ -15,3 +15,6 @@ next-env.d.ts
 # that instructs coding agents (including to commit themselves), so they stay out of git.
 # Remove these lines if you deliberately want to adopt and review them.
 AGENTS.md
+CLAUDE.md
+# The root CLAUDE.md is hand-written and reviewed, so it is tracked.
+!/CLAUDE.md
