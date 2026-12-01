@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.1.0](https://github.com/tmjssz/safe-vanity-blockie/compare/v1.0.0...v1.1.0) (2026-12-01)
+
+
+### Features
+
+* **web:** add smiley blockie logo to header and favicon ([#90](https://github.com/tmjssz/safe-vanity-blockie/issues/90)) ([bd8edfc](https://github.com/tmjssz/safe-vanity-blockie/commit/bd8edfc3355162e99a37dfff366aef0d796f07bc))
+
+
+### Bug Fixes
+
+* **web:** connect MetaMask in Brave when Brave Wallet owns window.ethereum ([#88](https://github.com/tmjssz/safe-vanity-blockie/issues/88)) ([6c730d0](https://github.com/tmjssz/safe-vanity-blockie/commit/6c730d0ca3b5edfc6c57cf6f48b38ae3338f9853))
+
 ## [1.0.0](https://github.com/tmjssz/safe-vanity-blockie/compare/v0.5.0...v1.0.0) (2026-10-12)
 
 
