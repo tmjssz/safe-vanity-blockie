@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="packages/web/app/icon.svg" width="96" height="96" alt="Safe Vanity Blockie icon">
+  <img src="docs/assets/social-preview.png" alt="safe-vanity-blockie: mine a Safe address with the blockie you want">
 </p>
 
 # safe-vanity-blockie
