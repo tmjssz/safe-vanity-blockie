@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/social-preview.png" alt="safe-vanity-blockie: mine a Safe address with the blockie you want">
+  <img src="docs/assets/readme-banner.png" alt="safe-vanity-blockie: mine a Safe address with the blockie you want">
 </p>
 
 # safe-vanity-blockie
