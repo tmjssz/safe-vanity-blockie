@@ -2,8 +2,6 @@
   <img src="docs/assets/readme-banner.png" alt="safe-vanity-blockie: mine a Safe address with the blockie you want">
 </p>
 
-# safe-vanity-blockie
-
 [![CI](https://github.com/tmjssz/safe-vanity-blockie/actions/workflows/ci.yml/badge.svg)](https://github.com/tmjssz/safe-vanity-blockie/actions/workflows/ci.yml?query=branch%3Amain)
 [![Nightly](https://github.com/tmjssz/safe-vanity-blockie/actions/workflows/nightly.yml/badge.svg)](https://github.com/tmjssz/safe-vanity-blockie/actions/workflows/nightly.yml)
 [![npm](https://img.shields.io/npm/v/safe-vanity-blockie.svg)](https://www.npmjs.com/package/safe-vanity-blockie)
