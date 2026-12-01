@@ -125,21 +125,37 @@ jobs:
       # packument endpoint that `npm view` uses can serve a cached 404 for several minutes while
       # dist-tags is already correct. Observed on this repo's own 0.3.0 release. The retry covers
       # the remaining read-after-write lag.
+      #
+      # That lag is routinely 2-3 minutes: v1.1.0 was published at 13:49:03 UTC and dist-tags
+      # showed it only at ~13:51:21, after a one-minute retry had already given up. So retries
+      # share one ~10-minute deadline across all packages, with growing gaps (10s, 20s, 30s, then
+      # 30s). Packages are checked one after another, so once the first is live the rest
+      # normally pass on their first attempt.
       - name: Verify the release is on the registry
         if: ${{ inputs.dry-run != true }}
         run: |
           manifest="$RUNNER_TEMP/release-manifest.txt"
           test -s "$manifest" || { echo "::error::no release manifest — the publish step did not run"; exit 1; }
 
+          deadline=$((SECONDS + 600))
+          gaps=(10 20 30)
           failed=0
           while read -r name version; do
             encoded="${name//\//%2f}"
             found=""
-            for attempt in 1 2 3 4 5 6; do
-              found="$(curl -fsSL "https://registry.npmjs.org/-/package/$encoded/dist-tags" 2>/dev/null | jq -r '.latest // empty')"
+            attempt=0
+            while :; do
+              attempt=$((attempt + 1))
+              # `|| true`: under `-e -o pipefail` a curl -f failure (404, network error) would
+              # abort the step; it must read as "not there yet" instead.
+              found="$(curl -fsSL "https://registry.npmjs.org/-/package/$encoded/dist-tags" 2>/dev/null | jq -r '.latest // empty' 2>/dev/null || true)"
               [ "$found" = "$version" ] && break
-              echo "  $name: registry says '${found:-<absent>}', want $version (attempt $attempt)"
-              sleep 10
+              remaining=$((deadline - SECONDS))
+              echo "  $name: registry says '${found:-<absent>}', want $version (attempt $attempt, ${remaining}s left)"
+              [ "$remaining" -gt 0 ] || break
+              gap="${gaps[attempt - 1]:-30}"
+              [ "$gap" -le "$remaining" ] || gap="$remaining"
+              sleep "$gap"
             done
             if [ "$found" = "$version" ]; then
               echo "  OK $name@$version"
