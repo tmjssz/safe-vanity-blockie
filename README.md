@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="packages/web/app/icon.svg" width="96" height="96" alt="Safe Vanity Blockie icon">
+</p>
+
 # safe-vanity-blockie
 
 [![CI](https://github.com/tmjssz/safe-vanity-blockie/actions/workflows/ci.yml/badge.svg)](https://github.com/tmjssz/safe-vanity-blockie/actions/workflows/ci.yml?query=branch%3Amain)
