@@ -1,4 +1,6 @@
-# safe-vanity-blockie
+<p align="center">
+  <img src="docs/assets/readme-banner.png" alt="safe-vanity-blockie: mine a Safe address with the blockie you want">
+</p>
 
 [![CI](https://github.com/tmjssz/safe-vanity-blockie/actions/workflows/ci.yml/badge.svg)](https://github.com/tmjssz/safe-vanity-blockie/actions/workflows/ci.yml?query=branch%3Amain)
 [![Nightly](https://github.com/tmjssz/safe-vanity-blockie/actions/workflows/nightly.yml/badge.svg)](https://github.com/tmjssz/safe-vanity-blockie/actions/workflows/nightly.yml)

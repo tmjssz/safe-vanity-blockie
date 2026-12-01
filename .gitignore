@@ -16,3 +16,5 @@ next-env.d.ts
 # Remove these lines if you deliberately want to adopt and review them.
 AGENTS.md
 CLAUDE.md
+# The root CLAUDE.md is hand-written and reviewed, so it is tracked.
+!/CLAUDE.md
