@@ -48,6 +48,6 @@
   "devDependencies": {
     "@noble/hashes": "^2.4.0",
     "blo": "2.1.1",
-    "viem": "^2.58.4"
+    "viem": "^2.58.8"
   }
 }
