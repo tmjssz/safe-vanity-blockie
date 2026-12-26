@@ -46,7 +46,7 @@
     "hash-wasm": "^4.13.0"
   },
   "devDependencies": {
-    "@noble/hashes": "^2.5.0",
+    "@noble/hashes": "^2.5.1",
     "blo": "2.1.2",
     "viem": "^2.58.13"
   }
