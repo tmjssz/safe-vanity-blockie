@@ -40,9 +40,7 @@ export interface DeployArgs {
 }
 
 export type Command =
-  | { kind: 'mine'; options: MineArgs }
-  | { kind: 'deploy'; options: DeployArgs }
-  | { kind: 'help' }
+  { kind: 'mine'; options: MineArgs } | { kind: 'deploy'; options: DeployArgs } | { kind: 'help' }
 
 export const HELP_TEXT = `safe-vanity-blockie — mine a Safe saltNonce whose address renders as a face
 
