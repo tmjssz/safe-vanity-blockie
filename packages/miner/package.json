@@ -40,11 +40,11 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@safe-global/protocol-kit": "^8.0.13",
-    "@safe-global/types-kit": "^4.0.1",
+    "@safe-global/protocol-kit": "^9.0.0",
+    "@safe-global/types-kit": "^5.0.0",
     "@safe-vanity-blockie/core": "workspace:*",
     "@safe-vanity-blockie/safe-config": "workspace:*",
-    "viem": "^2.58.14"
+    "viem": "^2.58.15"
   },
   "devDependencies": {
     "@types/node": "^26.6.12"
